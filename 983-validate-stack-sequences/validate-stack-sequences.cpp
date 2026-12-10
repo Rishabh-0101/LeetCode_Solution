@@ -2,27 +2,25 @@ class Solution {
 public:
     bool validateStackSequences(vector<int>& pushed, vector<int>& popped) {
         vector<int> arr;
-        int n= pushed.size();
         int j = 0;
-        int k = arr.size();
-        for(int i = 0 ; i < n ; i++){
+        for(int i = 0 ; i < pushed.size() ; i++){
+            arr.push_back(pushed[i]);
             if(pushed[i] == popped[j]){
                 j++;
-                while (k > 0 && j < popped.size()) {
-                    if (arr[k - 1] == popped[j]) {
-                        arr.pop_back();
-                        k--;
-                        j++;
-                    } else {
-                        break;
-                    }
+                arr.pop_back();
+            }
+            int k = arr.size();
+            while(k > 0 && j < popped.size()){
+                if(arr[k-1] == popped[j]){
+                    j++;
+                    k--;
+                    arr.pop_back();
+                }else{
+                    break;
                 }
-            }else{
-                arr.push_back(pushed[i]);
-                k++;
             }
         }
-        if(k == 0){
+        if(arr.empty()){
             return true;
         }
         return false;
